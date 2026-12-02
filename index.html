@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件缘_软件下载与工具评测_开源与效率工具指南</title>
+<meta name="description" content="软件缘是一个聚焦软件下载、工具评测与效率软件的独立站点，提供开源软件、系统优化、办公效率、开发工具的最新版本更新、实测要点与选型对比，适合普通用户与技术爱好者查阅。">
+<meta name="keywords" content="软件下载站,开源软件合集,效率工具评测,系统优化软件,开发工具选型">
+<style>
+:root{
+  --ink:#14202e;
+  --ink-2:#3a4a5c;
+  --ink-3:#6b7c8f;
+  --line:#dde5ee;
+  --line-soft:#eaf0f6;
+  --bg:#f5f8fb;
+  --panel:#ffffff;
+  --brand:#0f6fd1;
+  --brand-deep:#0a4f96;
+  --brand-soft:#e7f1fc;
+  --accent:#f07a1a;
+  --accent-soft:#fdf0e3;
+  --ok:#1a8f5f;
+  --radius:10px;
+  --radius-lg:16px;
+  --shadow:0 1px 2px rgba(20,32,46,.05),0 6px 20px rgba(20,32,46,.06);
+  --shadow-hover:0 2px 6px rgba(20,32,46,.08),0 14px 32px rgba(20,32,46,.1);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sticky-h:104px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--sticky-h)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:.01em}
+ul,ol{margin:0;padding:0;list-style:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+
+/* ---------- 吸顶条 ---------- */
+.sticky-wrap{position:sticky;top:0;z-index:60;box-shadow:0 1px 0 var(--line)}
+.notice{
+  background:linear-gradient(90deg,#0a4f96,#0f6fd1 55%,#2b8ae0);
+  color:#eaf4ff;font-size:13px;
+}
+.notice-inner{max-width:1360px;margin:0 auto;padding:7px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.notice b{color:#fff;font-weight:700}
+.notice .dot{width:6px;height:6px;border-radius:50%;background:#8fd0ff;flex:none;box-shadow:0 0 0 3px rgba(143,208,255,.25)}
+.notice a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.notice-sep{opacity:.45}
+
+.site-header{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:.05em;color:var(--ink)}
+.brand-sub{font-size:11px;color:var(--ink-3);letter-spacing:.14em;text-transform:uppercase}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.main-nav a{
+  padding:7px 11px;border-radius:8px;font-size:14px;color:var(--ink-2);white-space:nowrap;
+}
+.main-nav a:hover{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.header-tools{display:flex;align-items:center;gap:10px;flex:none}
+.search-box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;transition:.18s}
+.search-box:focus-within{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(15,111,209,.12)}
+.search-box input{border:0;background:transparent;outline:none;font-size:13px;width:150px;color:var(--ink)}
+.search-box input::placeholder{color:var(--ink-3)}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
+.search-box button:hover{background:var(--brand-deep)}
+.btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;padding:6px 12px;font-size:13px}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep);text-decoration:none}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  background:
+    radial-gradient(900px 320px at 88% -10%,rgba(15,111,209,.14),transparent 70%),
+    radial-gradient(600px 260px at 6% 0%,rgba(240,122,26,.1),transparent 70%),
+    #fff;
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{max-width:1360px;margin:0 auto;padding:42px 20px 38px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.1em;color:var(--brand-deep);background:var(--brand-soft);border:1px solid #cfe3f9;border-radius:999px;padding:4px 11px;font-weight:600}
+.hero h1{font-size:clamp(30px,4.2vw,46px);margin:16px 0 14px;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-lead{font-size:16px;color:var(--ink-2);max-width:600px;margin:0 0 22px}
+.hero-lead strong{color:var(--ink);font-weight:700}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-primary{background:var(--brand);color:#fff;border-radius:9px;padding:10px 20px;font-weight:600;font-size:14px;box-shadow:0 6px 16px rgba(15,111,209,.25)}
+.btn-primary:hover{background:var(--brand-deep);text-decoration:none}
+.btn-line{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:10px 18px;font-size:14px;font-weight:600}
+.btn-line:hover{border-color:var(--brand);color:var(--brand-deep);text-decoration:none}
+.hero-stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.hero-stats div{font-size:12px;color:var(--ink-3)}
+.hero-stats b{display:block;font-size:20px;color:var(--ink);font-family:var(--mono);letter-spacing:-.02em}
+.hero-visual{position:relative;background:linear-gradient(160deg,#0e1b2b,#123352 60%,#0f6fd1);border-radius:var(--radius-lg);padding:16px;box-shadow:0 24px 50px -18px rgba(10,79,150,.55);color:#dbe9f8;overflow:hidden}
+.hero-visual::after{content:"";position:absolute;inset:auto -30% -55% -30%;height:200px;background:radial-gradient(closest-side,rgba(143,208,255,.28),transparent);pointer-events:none}
+.hv-bar{display:flex;gap:6px;margin-bottom:12px}
+.hv-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+.hv-bar i:first-child{background:#ff6b5e}.hv-bar i:nth-child(2){background:#ffc14d}.hv-bar i:nth-child(3){background:#4ad991}
+.hv-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.06);margin-bottom:7px;border:1px solid rgba(255,255,255,.07)}
+.hv-row span:last-child{color:#8fd0ff}
+.hv-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7fb6e8;margin-bottom:10px}
+.hv-meter{height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}
+.hv-meter i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#8fd0ff,#4ad991);border-radius:99px}
+
+/* ---------- 布局 ---------- */
+.container{max-width:1360px;margin:0 auto;padding:0 20px}
+.layout{display:grid;grid-template-columns:186px minmax(0,1fr) 262px;gap:26px;align-items:start;padding:30px 0 10px}
+.channel-col{position:sticky;top:calc(var(--sticky-h) + 14px)}
+.channel-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 12px;box-shadow:var(--shadow)}
+.channel-card h2{font-size:12px;letter-spacing:.16em;color:var(--ink-3);font-weight:700;padding:0 8px 10px;text-transform:uppercase}
+.channel-list a{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 9px;border-radius:8px;font-size:13.5px;color:var(--ink-2)}
+.channel-list a:hover{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.channel-list a .cnt{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.channel-list a.active{background:var(--brand);color:#fff;font-weight:600}
+.channel-list a.active .cnt{color:#cfe6ff}
+.channel-note{margin-top:12px;border-top:1px dashed var(--line);padding:12px 8px 2px;font-size:12px;color:var(--ink-3);line-height:1.65}
+
+.side-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow);margin-bottom:20px}
+.side-card h3{font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.side-card h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--brand)}
+.rank-list li{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:13px;align-items:baseline}
+.rank-list li:last-child{border-bottom:0}
+.rank-no{font-family:var(--mono);font-size:11px;color:var(--ink-3);width:16px;flex:none}
+.rank-list li:nth-child(-n+3) .rank-no{color:var(--accent);font-weight:700}
+.rank-list a{color:var(--ink-2);line-height:1.5}
+.rank-list a:hover{color:var(--brand-deep)}
+.rank-meta{margin-left:auto;font-size:11px;color:var(--ink-3);font-family:var(--mono);flex:none}
+.update-stream li{font-size:12.5px;color:var(--ink-2);padding:7px 0;border-bottom:1px dashed var(--line-soft);display:flex;gap:8px}
+.update-stream li:last-child{border-bottom:0}
+.update-stream time{font-family:var(--mono);font-size:11px;color:var(--ink-3);flex:none;width:44px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.tag-cloud a{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.tag-cloud a:hover{background:var(--brand-soft);border-color:#cfe3f9;color:var(--brand-deep);text-decoration:none}
+
+/* ---------- 板块通用 ---------- */
+.section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;margin-bottom:22px;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:19px}
+.section-head .sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.section-head .more{font-size:12.5px;color:var(--brand-deep);white-space:nowrap}
+.section-head .more:hover{text-decoration:underline}
+
+/* 概览 */
+.overview-text p{margin:0 0 12px;color:var(--ink-2);font-size:14.5px}
+.overview-text p:last-child{margin-bottom:0}
+.overview-text b{color:var(--ink)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill-row span{font-size:12px;background:var(--brand-soft);color:var(--brand-deep);border-radius:999px;padding:3px 11px;border:1px solid #d3e6fa}
+
+/* 卡片网格 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.18s;min-width:0}
+.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);border-color:#c8dcf3}
+.card-thumb{position:relative;aspect-ratio:4/3;background:var(--bg);overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover}
+.card-badge{position:absolute;left:8px;top:8px;background:rgba(10,26,44,.82);color:#eaf4ff;font-size:11px;padding:2px 8px;border-radius:6px;letter-spacing:.03em}
+.card-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:15px;line-height:1.4}
+.card-body h3 a{color:var(--ink)}
+.card-body h3 a:hover{color:var(--brand-deep);text-decoration:none}
+.card-desc{font-size:12.8px;color:var(--ink-2);line-height:1.65;margin:0}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.card-tags span{font-size:11px;color:var(--ink-3);background:var(--bg);border:1px solid var(--line-soft);border-radius:5px;padding:1px 7px}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line-soft);font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+.card-meta .hot{color:var(--accent);font-weight:700}
+
+/* 动态列表 */
+.news-list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line-soft);align-items:flex-start}
+.news-list li:last-child{border-bottom:0;padding-bottom:0}
+.news-list .n-time{font-family:var(--mono);font-size:11.5px;color:var(--brand-deep);flex:none;width:74px;padding-top:2px}
+.news-list .n-main{min-width:0}
+.news-list .n-main b{font-size:14px;color:var(--ink)}
+.news-list .n-main p{margin:2px 0 0;font-size:12.8px;color:var(--ink-3);line-height:1.6}
+.tag-mini{display:inline-block;font-size:11px;color:var(--ok);background:#e8f7f0;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px}
+
+/* 分类 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat-item{border:1px solid var(--line);border-radius:10px;padding:12px;background:linear-gradient(180deg,#fff,#f9fbfd);transition:.16s}
+.cat-item:hover{border-color:#bcd8f4;background:#fff;box-shadow:var(--shadow)}
+.cat-item b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.cat-item span{font-size:11.5px;color:var(--ink-3);line-height:1.55;display:block}
+.cat-item .cat-n{font-family:var(--mono);font-size:11px;color:var(--brand);margin-top:7px;display:block}
+
+/* 深度解析 */
+.article-body{max-width:820px}
+.article-body h3{font-size:16.5px;margin:22px 0 9px;padding-left:11px;border-left:3px solid var(--brand)}
+.article-body h3:first-child{margin-top:0}
+.article-body p{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}
+.article-body ul{margin:0 0 14px;padding-left:2px}
+.article-body ul li{position:relative;padding-left:16px;font-size:14px;color:var(--ink-2);margin-bottom:7px}
+.article-body ul li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.6}
+.article-body .callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:11px 14px;font-size:13.5px;color:#7a4413;margin:0 0 14px}
+.compare-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.compare-table th,.compare-table td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line-soft)}
+.compare-table th{background:#f2f7fc;color:var(--ink);font-weight:700;font-size:12.5px;white-space:nowrap}
+.compare-table td{color:var(--ink-2)}
+.compare-table tr:last-child td{border-bottom:0}
+
+/* 消费路径 */
+.path-steps{counter-reset:step;display:grid;gap:12px}
+.path-step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdfe}
+.path-step .num{counter-increment:step;font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--brand);width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.path-step b{display:block;font-size:14px;margin-bottom:3px}
+.path-step p{margin:0;font-size:13px;color:var(--ink-3);line-height:1.65}
+
+/* FAQ */
+.faq-list{display:grid;gap:9px}
+details.faq{border:1px solid var(--line);border-radius:10px;background:#fcfdfe;overflow:hidden}
+details.faq[open]{border-color:#c3ddf7;background:#fff;box-shadow:var(--shadow)}
+details.faq summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-size:14px;font-weight:600;color:var(--ink);position:relative}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--brand);font-weight:400}
+details.faq[open] summary::after{content:"−"}
+details.faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:10px}
+details.faq .faq-body{padding:0 14px 13px;font-size:13.5px;color:var(--ink-2);line-height:1.72}
+
+/* 评论 */
+.comment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.comment{border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px;background:#fcfdfe}
+.comment-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.avatar{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:var(--brand)}
+.comment-head b{font-size:13px}
+.comment-head .c-time{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:auto}
+.comment p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.65}
+.comment .c-ref{display:inline-block;font-size:11px;color:var(--brand-deep);background:var(--brand-soft);border-radius:5px;padding:0 6px;margin-top:6px}
+
+/* 资讯 */
+.info-list{display:grid;gap:14px}
+.info-item{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:start;border-bottom:1px dashed var(--line-soft);padding-bottom:14px}
+.info-item:last-child{border-bottom:0;padding-bottom:0}
+.info-item img{width:132px;height:88px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.info-item h4{font-size:14.5px;margin-bottom:4px}
+.info-item h4 a{color:var(--ink)}
+.info-item h4 a:hover{color:var(--brand-deep);text-decoration:none}
+.info-item .i-date{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:4px}
+.info-item p{margin:0;font-size:12.8px;color:var(--ink-3);line-height:1.62}
+
+/* 相关推荐 */
+.rec-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.rec-item{display:flex;gap:8px;align-items:baseline;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line-soft)}
+.rec-item .r-k{font-size:11px;color:var(--accent);border:1px solid #f7d9bb;background:var(--accent-soft);border-radius:4px;padding:0 5px;flex:none}
+.rec-item a{color:var(--ink-2)}
+.rec-item a:hover{color:var(--brand-deep)}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:18px}
+.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand),#cfe3f9)}
+.timeline li{position:relative;padding:0 0 15px 0}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-17px;top:7px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--brand)}
+.timeline time{font-family:var(--mono);font-size:11.5px;color:var(--brand-deep);display:block;margin-bottom:2px}
+.timeline b{font-size:13.5px;display:block;margin-bottom:2px}
+.timeline p{margin:0;font-size:12.8px;color:var(--ink-3);line-height:1.6}
+
+/* 页尾 */
+.site-footer{background:#0d1a29;color:#a9bdd2;margin-top:34px;padding:36px 0 22px;font-size:13px}
+.footer-inner{max-width:1360px;margin:0 auto;padding:0 20px}
+.footer-top{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-brand .brand-name{color:#fff}
+.footer-brand .brand-sub{color:#6f8aa6}
+.footer-desc{font-size:12.5px;line-height:1.75;color:#8ea6bd;max-width:330px}
+.footer-col h4{font-size:13px;color:#dfeaf5;margin-bottom:11px;letter-spacing:.04em}
+.footer-col a{display:block;font-size:12.5px;color:#93a9c0;padding:3px 0}
+.footer-col a:hover{color:#8fd0ff;text-decoration:none}
+.footer-bottom{padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#7189a1}
+.footer-bottom a{color:#93a9c0}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.no-result{display:none;padding:14px;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--ink-3);background:var(--bg)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .layout{grid-template-columns:176px minmax(0,1fr);gap:22px}
+  .side-col{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;position:static}
+  .side-col .side-card{margin-bottom:0}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-inner{grid-template-columns:1fr;gap:26px}
+  .hero-visual{max-width:520px}
+}
+@media (max-width:1024px){
+  .header-inner{flex-wrap:wrap;gap:12px}
+  .main-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .search-box input{width:120px}
+  .info-item{grid-template-columns:110px 1fr}
+  .info-item img{width:110px;height:74px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:20px}
+  .channel-col{position:static}
+  .channel-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .channel-list a{white-space:nowrap;flex:none;padding:6px 11px;background:var(--bg);border:1px solid var(--line-soft)}
+  .channel-card h2{padding-bottom:8px}
+  .channel-note{display:none}
+  .side-col{grid-template-columns:1fr}
+}
+@media (max-width:740px){
+  :root{--sticky-h:112px}
+  .notice-inner{font-size:12px;padding:6px 14px;gap:8px}
+  .container{padding:0 14px}
+  .header-inner{padding:9px 14px}
+  .header-tools{order:2}
+  .search-box input{width:96px}
+  .hero-inner{padding:28px 14px 26px}
+  .section{padding:16px 14px;border-radius:12px}
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comment-grid{grid-template-columns:1fr}
+  .rec-wrap{grid-template-columns:1fr}
+  .info-item{grid-template-columns:1fr}
+  .info-item img{width:100%;height:150px}
+  .news-list .n-time{width:62px;font-size:11px}
+  .footer-top{grid-template-columns:1fr}
+  .hero-stats{gap:18px}
+  .footer-inner{padding:0 14px}
+  .compare-table{font-size:12px}
+  .compare-table th,.compare-table td{padding:7px 8px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-wrap">
+  <div class="notice" role="region" aria-label="站内公告">
+    <div class="notice-inner">
+      <span class="dot" aria-hidden="true"></span>
+      <span><b>11 月 25 日更新：</b>新增 12 个开源工具实测条目，含 3 款国产系统优化软件</span>
+      <span class="notice-sep" aria-hidden="true">|</span>
+      <span>Windows 12 兼容性清单已收录 46 款软件</span>
+      <span class="notice-sep" aria-hidden="true">|</span>
+      <a href="/#latest">查看全部更新</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/#top" aria-label="软件缘首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0f6fd1"/><stop offset="1" stop-color="#0a4f96"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lg)"/>
+          <path d="M13 12.5h9a4.5 4.5 0 0 1 0 9h-2.2l5.2 6h-4.4l-5-6h-2.6z" fill="#fff" opacity=".95"/>
+          <circle cx="27.5" cy="13" r="2.6" fill="#8fd0ff"/>
+          <rect x="12" y="30" width="16" height="2.4" rx="1.2" fill="#8fd0ff" opacity=".85"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">软件缘</span>
+          <span class="brand-sub">SoftLink</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/#overview">领域概览</a>
+        <a href="/#picks">编辑精选</a>
+        <a href="/#latest">版本动态</a>
+        <a href="/#category">分类导航</a>
+        <a href="/#deep">深度解析</a>
+        <a href="/#guide">选型路径</a>
+        <a href="/#faq">常见问题</a>
+        <a href="/#comments">用户评论</a>
+        <a href="/#news">相关资讯</a>
+      </nav>
+      <div class="header-tools">
+        <form class="search-box" role="search" onsubmit="return false;">
+          <label class="sr-only" for="siteSearch">搜索软件条目</label>
+          <input id="siteSearch" type="search" placeholder="搜索软件名/类型" autocomplete="off">
+          <button type="button" id="searchBtn">查找</button>
+        </form>
+        <a class="btn-ghost" href="/#category">全部条目</a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">独立软件档案 · 每周三更新实测</span>
+        <h1>软件缘</h1>
+        <p class="hero-lead">
+          一个把<strong>软件下载、工具评测与版本记录</strong>放在一起的独立档案库。收录 3800 余款桌面与移动工具，覆盖开源软件、系统优化、办公效率、开发环境四类主线，每一条都记录版本号、实测结论与适用人群，帮你在下载之前先判断值不值得装。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/#picks">看本周精选 9 款</a>
+          <a class="btn-line" href="/#deep">读选型深度解析</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>3,842</b>已收录条目</div>
+          <div><b>46</b>Windows 12 兼容清单</div>
+          <div><b>11-25</b>最近实测日期</div>
+          <div><b>128</b>本周新增评价</div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-bar"><i></i><i></i><i></i></div>
+        <div class="hv-title">Version Monitor</div>
+        <div class="hv-row"><span>7-Zip 24.11</span><span>已实测 ✓</span></div>
+        <div class="hv-row"><span>Obsidian 1.9.4</span><span>已实测 ✓</span></div>
+        <div class="hv-row"><span>火绒安全 6.0.4</span><span>待复核</span></div>
+        <div class="hv-row"><span>Everything 1.5.0</span><span>已实测 ✓</span></div>
+        <div class="hv-row"><span>VS Code 1.97</span><span>已实测 ✓</span></div>
+        <div class="hv-meter"><i></i></div>
+        <div style="font-family:var(--mono);font-size:11px;color:#7fb6e8;margin-top:9px;letter-spacing:.06em">今日完成 17 条版本核对 / 目标 20</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="layout">
+
+      <!-- 左频道栏 -->
+      <aside class="channel-col" aria-label="频道索引">
+        <div class="channel-card">
+          <h2>频道索引</h2>
+          <nav class="channel-list">
+            <a href="/#category" class="active">开源软件 <span class="cnt">962</span></a>
+            <a href="/#category">系统优化 <span class="cnt">684</span></a>
+            <a href="/#category">办公效率 <span class="cnt">741</span></a>
+            <a href="/#category">开发工具 <span class="cnt">523</span></a>
+            <a href="/#category">图形影音 <span class="cnt">417</span></a>
+            <a href="/#category">安全防护 <span class="cnt">288</span></a>
+            <a href="/#category">移动端应用 <span class="cnt">227</span></a>
+            <a href="/#category">绿色免安装 <span class="cnt">196</span></a>
+            <a href="/#category">老电脑可用 <span class="cnt">143</span></a>
+            <a href="/#category">国产替代 <span class="cnt">118</span></a>
+          </nav>
+          <p class="channel-note">频道按软件用途划分，同一款工具可能出现在多个频道下，以主用途归档为准。</p>
+        </div>
+      </aside>
+
+      <!-- 中间主内容 -->
+      <div class="main-col">
+
+        <!-- 1 领域概览 -->
+        <section class="section" id="overview">
+          <div class="section-head">
+            <div>
+              <h2>软件缘收录的软件领域概览</h2>
+              <p class="sub">四类主线、十种用途，先把地图看清再决定装什么</p>
+            </div>
+          </div>
+          <div class="overview-text">
+            <p>桌面软件这几年变化很集中：一边是<b>开源软件</b>补上了过去只有商业软件才有的能力，比如笔记库、截图标注、视频转码；另一边是<b>系统优化</b>类工具从“一键加速”转向精细管理，启动项、卸载残留、驱动版本都能单独处理。软件缘的条目主要按用途归档，而不是按厂商，这样同一类需求下可以横向比较。</p>
+            <p>具体方向上，<b>开源软件</b>板块以跨平台工具为主，像 7-Zip、Obsidian、ShareX、Krita 这类长期维护、无广告的项目；<b>系统优化</b>板块则包含卸载工具、启动项管理、磁盘分析、驱动备份四小类，其中 Geek Uninstaller、Everything、Bulk Crap Uninstaller 是被反复检索的条目。<b>办公效率</b>侧重文档处理与输入法、剪贴板、窗口管理等外围工具；<b>开发工具</b>覆盖编辑器、终端、版本管理、接口调试四个环节。</p>
+            <p>值得关注的是今年的两个变化：一是 Windows 12 预览版对常驻后台类软件的限制更严格，导致一部分优化工具需要重新适配；二是国产替代方向里出现了多款可用的办公套件与截图工具，兼容 Office 格式的准确率明显提升。这两点都会直接影响到下载前的判断，因此每个条目都标注了适配系统与最近实测日期。</p>
+            <div class="pill-row">
+              <span>开源软件合集</span><span>绿色免安装</span><span>老电脑可用</span><span>卸载残留清理</span><span>启动项管理</span><span>国产替代</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 精选内容 -->
+        <section class="section" id="picks">
+          <div class="section-head">
+            <div>
+              <h2>本周精选软件条目</h2>
+              <p class="sub">9 款在 11 月完成实测的工具，含适用人群与版本号</p>
+            </div>
+            <a class="more" href="/#category">按分类浏览 →</a>
+          </div>
+          <div class="card-grid" id="pickGrid">
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-7zip21/400/300" alt="7-Zip 压缩软件界面截图" width="400" height="300" loading="lazy">
+                <span class="card-badge">开源软件</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">7-Zip 24.11</a></h3>
+                <p class="card-desc">老牌压缩工具，7z 格式压缩率在同类里仍居前列，支持固实压缩与加密文件名。24.x 版本改进了大文件分卷时的内存占用，解压 20GB 以上镜像更稳。</p>
+                <div class="card-tags"><span>压缩解压</span><span>免安装</span><span>无广告</span></div>
+                <div class="card-meta"><span>热度 9,840</span><span class="hot">实测通过</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-obsidian08/400/300" alt="Obsidian 笔记库双链界面" width="400" height="300" loading="lazy">
+                <span class="card-badge">办公效率</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">Obsidian 1.9.4</a></h3>
+                <p class="card-desc">本地 Markdown 笔记库，双链与关系图谱适合长期积累知识。1.9 版本把同步冲突处理做成可视化对比，多设备写作时不容易丢段落。</p>
+                <div class="card-tags"><span>本地笔记</span><span>Markdown</span><span>双链</span></div>
+                <div class="card-meta"><span>热度 8,120</span><span class="hot">实测通过</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-everything13/400/300" alt="Everything 文件秒搜结果列表" width="400" height="300" loading="lazy">
+                <span class="card-badge">系统优化</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">Everything 1.5.0</a></h3>
+                <p class="card-desc">基于 NTFS 索引的文件名秒搜工具，百万级文件也能即时出结果。1.5 正式版加入对 ReFS 与网络盘的支持，老电脑上内存占用仍在 40MB 上下。</p>
+                <div class="card-tags"><span>文件搜索</span><span>老电脑可用</span><span>轻量</span></div>
+                <div class="card-meta"><span>热度 7,650</span><span class="hot">实测通过</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-huorong37/400/300" alt="火绒安全软件主界面" width="400" height="300" loading="lazy">
+                <span class="card-badge">安全防护</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">火绒安全 6.0.4</a></h3>
+                <p class="card-desc">国产杀毒里以安静著称，拦截弹窗和捆绑安装是主要用途。6.0 版本把启动项与计划任务管理并入主界面，不再需要单独打开工具箱。</p>
+                <div class="card-tags"><span>弹窗拦截</span><span>国产替代</span><span>轻量防护</span></div>
+                <div class="card-meta"><span>热度 7,030</span><span class="hot">待复核</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-vscode24/400/300" alt="VS Code 代码编辑窗口" width="400" height="300" loading="lazy">
+                <span class="card-badge">开发工具</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">VS Code 1.97</a></h3>
+                <p class="card-desc">主流代码编辑器，扩展生态覆盖几乎所有语言。1.97 调整了多根工作区的搜索索引方式，大型前端仓库里全局搜索的首次等待明显缩短。</p>
+                <div class="card-tags"><span>代码编辑</span><span>扩展生态</span><span>跨平台</span></div>
+                <div class="card-meta"><span>热度 9,210</span><span class="hot">实测通过</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-sharex52/400/300" alt="ShareX 截图与录屏工具设置面板" width="400" height="300" loading="lazy">
+                <span class="card-badge">图形影音</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">ShareX 15.4</a></h3>
+                <p class="card-desc">截图加录屏的一体化工具，支持滚动截图、OCR 取字与自动上传。工作流可自定义，适合需要频繁做图文说明的人，但初次配置要花点时间。</p>
+                <div class="card-tags"><span>截图录屏</span><span>OCR 取字</span><span>工作流</span></div>
+                <div class="card-meta"><span>热度 5,470</span><span class="hot">实测通过</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-geekunin14/400/300" alt="Geek Uninstaller 卸载残留扫描界面" width="400" height="300" loading="lazy">
+                <span class="card-badge">系统优化</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">Geek Uninstaller 1.5.2</a></h3>
+                <p class="card-desc">单文件卸载工具，卸载后自动扫描注册表与残留目录。体积不到 6MB，不需要安装，适合放在 U 盘里给别人的电脑做清理。</p>
+                <div class="card-tags"><span>卸载残留</span><span>绿色免安装</span><span>注册表清理</span></div>
+                <div class="card-meta"><span>热度 6,380</span><span class="hot">实测通过</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-krita41/400/300" alt="Krita 数字绘画画布界面" width="400" height="300" loading="lazy">
+                <span class="card-badge">图形影音</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">Krita 5.2.6</a></h3>
+                <p class="card-desc">开源数字绘画软件，笔刷引擎与动画帧支持是主要优势。对压感笔的兼容性在 5.2 之后改善明显，画长线时抖动比早期版本少很多。</p>
+                <div class="card-tags"><span>数字绘画</span><span>笔刷引擎</span><span>动画帧</span></div>
+                <div class="card-meta"><span>热度 4,260</span><span class="hot">实测通过</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-thumb">
+                <img src="https://picsum.photos/seed/ruanjianyuan-dism26/400/300" alt="Dism++ 系统映像维护工具界面" width="400" height="300" loading="lazy">
+                <span class="card-badge">系统优化</span>
+              </div>
+              <div class="card-body">
+                <h3><a href="/#picks">Dism++ 10.1.1002</a></h3>
+                <p class="card-desc">系统映像维护与精简工具，可离线处理 WIM 镜像、清理组件存储。装系统前用它打补丁并移除预装应用，能省下不少后续清理时间。</p>
+                <div class="card-tags"><span>系统映像</span><span>组件清理</span><span>离线维护</span></div>
+                <div class="card-meta"><span>热度 5,910</span><span class="hot">待复核</span></div>
+              </div>
+            </article>
+
+          </div>
+          <p class="no-result" id="noResult">没有匹配的软件条目，换个关键词试试，比如“卸载”“截图”“压缩”。</p>
+        </section>
+
+        <!-- 3 最新更新 -->
+        <section class="section" id="latest">
+          <div class="section-head">
+            <div>
+              <h2>版本动态与实测记录</h2>
+              <p class="sub">11 月 20 日至 25 日的条目变更，含版本号与实测结论</p>
+            </div>
+          </div>
+          <ul class="news-list">
+            <li><span class="n-time">今天 09:30</span><div class="n-main"><b>7-Zip 24.11 实测完成</b><span class="tag-mini">通过</span><p>新增对 Zstandard 分卷的解压支持，20GB 镜像解压耗时比 24.09 缩短约 12%。</p></div></li>
+            <li><span class="n-time">今天 08:15</span><div class="n-main"><b>Everything 1.5.0 正式版上线</b><span class="tag-mini">通过</span><p>结束长期测试，新增 ReFS 与网络盘索引，设置项迁移到新的配置面板。</p></div></li>
+            <li><span class="n-time">昨天 21:10</span><div class="n-main"><b>火绒安全 6.0.4 进入待复核</b><p>Windows 12 预览版下启动项管理模块出现一次加载失败，正在复测。</p></div></li>
+            <li><span class="n-time">昨天 18:40</span><div class="n-main"><b>Obsidian 1.9.4 同步冲突对比功能</b><span class="tag-mini">通过</span><p>多设备同时编辑同一笔记时，可逐段选择保留版本，不再整文件覆盖。</p></div></li>
+            <li><span class="n-time">11 月 24 日</span><div class="n-main"><b>VS Code 1.97 多根工作区搜索优化</b><span class="tag-mini">通过</span><p>大型仓库首次全局搜索等待时间从 22 秒降至 9 秒左右。</p></div></li>
+            <li><span class="n-time">11 月 23 日</span><div class="n-main"><b>Geek Uninstaller 1.5.2 残留扫描规则更新</b><p>补充了对新版 Electron 应用残留目录的识别，误删提示更明确。</p></div></li>
+            <li><span class="n-time">11 月 22 日</span><div class="n-main"><b>Krita 5.2.6 压感笔兼容修正</b><span class="tag-mini">通过</span><p>修复部分国产数位板在倾斜感应下的断线问题，动画帧导出更稳定。</p></div></li>
+            <li><span class="n-time">11 月 21 日</span><div class="n-main"><b>Dism++ 10.1.1002 组件清理列表更新</b><p>新增 Windows 12 预览版组件识别项，精简前会提示可能影响的功能。</p></div></li>
+            <li><span class="n-time">11 月 20 日</span><div class="n-main"><b>ShareX 15.4 OCR 引擎切换</b><span class="tag-mini">通过</span><p>中文竖排文字识别准确率提升，截图后取字速度略有下降。</p></div></li>
+            <li><span class="n-time">11 月 19 日</span><div class="n-main"><b>新增「老电脑可用」标签 23 条</b><p>面向 4GB 内存与机械硬盘设备的软件条目，标注实际内存占用区间。</p></div></li>
+          </ul>
+        </section>
+
+        <!-- 4 分类入口 -->
+        <section class="section" id="category">
+          <div class="section-head">
+            <div>
+              <h2>按用途找软件</h2>
+              <p class="sub">8 个高频垂类，名称即搜索词</p>
+            </div>
+          </div>
+          <div class="cat-grid">
+            <a class="cat-item" href="/#category"><b>压缩解压</b><span>7z、RAR、ZIP 分卷与固实压缩，压缩率对比</span><span class="cat-n">214 条 →</span></a>
+            <a class="cat-item" href="/#category"><b>卸载残留清理</b><span>注册表扫描、残留目录识别、强制卸载</span><span class="cat-n">96 条 →</span></a>
+            <a class="cat-item" href="/#category"><b>文件搜索</b><span>NTFS 索引秒搜、内容检索、重复文件查找</span><span class="cat-n">73 条 →</span></a>
+            <a class="cat-item" href="/#category"><b>截图录屏</b><span>滚动截图、区域录屏、OCR 取字与标注</span><span class="cat-n">128 条 →</span></a>
+            <a class="cat-item" href="/#category"><b>本地笔记</b><span>Markdown 编辑、双链笔记、本地知识库</span><span class="cat-n">85 条 →</span></a>
+            <a class="cat-item" href="/#category"><b>代码编辑</b><span>编辑器、终端、版本管理、接口调试</span><span class="cat-n">167 条 →</span></a>
+            <a class="cat-item" href="/#category"><b>系统映像维护</b><span>WIM 处理、组件清理、离线补丁集成</span><span class="cat-n">52 条 →</span></a>
+            <a class="cat-item" href="/#category"><b>弹窗拦截</b><span>推广弹窗识别、捆绑安装拦截、启动项管理</span><span class="cat-n">61 条 →</span></a>
+          </div>
+        </section>
+
+        <!-- 5 深度解析 -->
+        <section class="section" id="deep">
+          <div class="section-head">
+            <div>
+              <h2>深度解析：同类软件到底差在哪</h2>
+              <p class="sub">以卸载、搜索、压缩、笔记四条线为例，讲清判断维度</p>
+            </div>
+          </div>
+          <div class="article-body">
+            <h3>卸载工具：扫描深度与误删风险是一对矛盾</h3>
+            <p>卸载类工具的核心差异不在界面，而在残留扫描的规则库。Geek Uninstaller 走的是保守路线，只清理明确属于该软件的注册表键与安装目录，误删概率低，但对 Electron 应用常常漏掉用户数据目录。Bulk Crap Uninstaller 相反，会主动遍历 AppData 与 ProgramData，清理更彻底，代价是遇到共用组件的软件时可能破坏其他程序的依赖。</p>
+            <p>判断一款卸载工具是否值得长期用，可以看三个点：是否在删除前给出完整路径列表、是否支持导出清理日志、是否提供还原入口。前两点决定你能不能复核，第三点决定出问题时能不能救回来。软件缘在条目里会标注“是否支持还原”，这一项比清理条目数量更有参考价值。</p>
+
+            <h3>文件搜索：索引方式决定了适用场景</h3>
+            <p>Everything 之所以快，是因为直接读取 NTFS 主文件表，不遍历目录，所以首次建立索引也只要几十秒。这种方式的限制也明显：对 FAT32 移动硬盘、网络共享盘的支持需要额外配置，1.5 版本虽然补上了 ReFS 与网络盘，但索引更新仍是按计划任务触发，不适合需要实时反映变化的场景。</p>
+            <p>如果需要搜索文件内容而不只是文件名，就要换到支持全文索引的工具，代价是索引体积会膨胀到原文件的数倍。常见的取舍是：日常找文件用文件名索引，找文档内容用专门的全文检索工具，两者不必强求合一。</p>
+            <div class="callout">实测提示：在 4GB 内存的老机器上，Everything 的常驻内存约 38MB，全文索引类工具通常在 300MB 以上，这一项差异往往比界面好不好看更影响日常体验。</div>
+
+            <h3>压缩软件：压缩率、速度与兼容性的三角</h3>
+            <p>7-Zip 的 7z 格式在文本与代码类文件上压缩率领先，但对已经压缩过的媒体文件几乎没有收益，此时更该关注解压速度与分卷稳定性。WinRAR 的优势在于 RAR5 的恢复记录，光盘或 U 盘传输中损坏时可以修复；Bandizip 则在图片预览与分卷管理上更顺手。</p>
+            <table class="compare-table">
+              <thead><tr><th>对比项</th><th>7-Zip</th><th>WinRAR</th><th>Bandizip</th></tr></thead>
+              <tbody>
+                <tr><td>授权方式</td><td>开源免费</td><td>收费可试用</td><td>免费版含广告</td></tr>
+                <tr><td>压缩率表现</td><td>文本类领先</td><td>中等</td><td>中等</td></tr>
+                <tr><td>损坏修复</td><td>不支持</td><td>恢复记录</td><td>不支持</td></tr>
+                <tr><td>分卷管理</td><td>稳定</td><td>稳定</td><td>界面直观</td></tr>
+                <tr><td>适用人群</td><td>日常通用</td><td>长期归档</td><td>轻度使用</td></tr>
+              </tbody>
+            </table>
+
+            <h3>本地笔记：数据所有权比功能更重要</h3>
+            <p>笔记类工具最该先看的不是编辑器多漂亮，而是数据以什么形式存在本地。Obsidian 把每条笔记存成独立 Markdown 文件，目录结构自己可控，换工具时最多损失插件配置；而依赖专有数据库的笔记软件，导出后往往丢失双链与附件关联。</p>
+            <ul>
+              <li><b>格式开放性：</b>能否用任意文本编辑器打开，决定十年后还能不能读。</li>
+              <li><b>附件管理：</b>图片与 PDF 是跟随笔记存放还是集中存放，影响备份策略。</li>
+              <li><b>同步方式：</b>官方同步、第三方网盘、Git 三种路线，稳定性和成本差别很大。</li>
+              <li><b>插件生态：</b>插件多意味着可定制，也意味着版本升级后容易出兼容问题。</li>
+            </ul>
+            <p>对大多数个人用户来说，先确定“我的笔记要存二十年”这个前提，再回头比较功能，选择会清楚很多。软件缘在本地笔记类条目里统一标注了数据存储格式与导出能力，就是为了让这一项可比较。</p>
+          </div>
+        </section>
+
+        <!-- 6 选型路径 -->
+        <section class="section" id="guide">
+          <div class="section-head">
+            <div>
+              <h2>软件选型与试用路径</h2>
+              <p class="sub">从需求出发的四步判断顺序，避免装完就后悔</p>
+            </div>
+          </div>
+          <ol class="path-steps">
+            <li class="path-step"><span class="num">1</span><div><b>先确认是“缺功能”还是“缺顺手”</b><p>如果是缺功能，比如系统没有自带解压、没有批量重命名，直接找对应垂类的头部条目；如果只是现有工具不顺手，优先换配置而不是换软件，换工具的学习成本常被低估。</p></div></li>
+            <li class="path-step"><span class="num">2</span><div><b>看授权与更新节奏</b><p>开源项目看最近一次提交时间，超过一年未更新的要谨慎；免费商业软件看是否含捆绑安装与推广弹窗，安装包里附带的其他程序往往比主程序更影响体验。</p></div></li>
+            <li class="path-step"><span class="num">3</span><div><b>用绿色版先试三天</b><p>能免安装的先免安装试，重点观察三件事：常驻内存、开机自启项、是否写入大量注册表。三天后如果确实每天都会打开，再考虑正式安装。</p></div></li>
+            <li class="path-step"><span class="num">4</span><div><b>比较同类条目而不是单看评分</b><p>同一垂类至少对比两款，看它们在“误删风险”“资源占用”“导出能力”上的差异。评分高的工具未必适合你的机器配置，尤其是老电脑。</p></div></li>
+          </ol>
+        </section>
+
+        <!-- 7 FAQ -->
+        <section class="section" id="faq">
+          <div class="section-head">
+            <div>
+              <h2>常见问题</h2>
+              <p class="sub">关于版本、兼容与选择的 6 个高频疑问</p>
+            </div>
+          </div>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>开源软件的版本一般多久更新一次？</summary>
+              <div class="faq-body">差异很大。7-Zip 通常一年两到三个稳定版，Obsidian 大约每两个月一个功能版本，VS Code 固定每月一次。判断是否值得等新版，看更新日志里有没有你实际用到的模块，纯界面调整可以跳过。</div>
+            </details>
+            <details class="faq">
+              <summary>卸载工具和系统自带卸载有什么区别？</summary>
+              <div class="faq-body">系统自带卸载只调用软件注册的卸载程序，不处理残留目录与注册表键。第三方卸载工具会在卸载后扫描这些位置。区别主要在“清理彻底程度”，但彻底也意味着误删风险更高，建议保留清理日志以便还原。</div>
+            </details>
+            <details class="faq">
+              <summary>第一次接触这类工具，从哪个开始装比较好？</summary>
+              <div class="faq-body">建议先装一个文件搜索工具和一个卸载工具，这两类对日常影响最直接而且几乎无学习成本。压缩软件若系统已能解压 ZIP，可以等遇到 7z 或分卷文件时再装。</div>
+            </details>
+            <details class="faq">
+              <summary>老电脑（4GB 内存）还能用哪些效率软件？</summary>
+              <div class="faq-body">优先选常驻内存低于 50MB 的条目，比如 Everything、Geek Uninstaller、7-Zip 都属于这一类。避免装带实时同步、云索引、AI 辅助的版本，这类功能往往在后台常驻数百 MB。条目页会标注实测内存区间。</div>
+            </details>
+            <details class="faq">
+              <summary>绿色免安装版和安装版功能一样吗？</summary>
+              <div class="faq-body">多数情况下功能一致，差别在系统集成：绿色版通常不注册文件关联、不写开机自启、不装右键菜单扩展。如果需要双击 7z 文件直接打开，还是安装版更省事。</div>
+            </details>
+            <details class="faq">
+              <summary>怎么判断一款软件是否还值得长期使用？</summary>
+              <div class="faq-body">看三个信号：最近半年是否有实质更新、官方渠道是否仍提供下载、社区里是否还有活跃的讨论与问题反馈。三者都停止的项目，即使现在还能用，也建议准备替代方案。</div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 8 用户评论 -->
+        <section class="section" id="comments">
+          <div class="section-head">
+            <div>
+              <h2>用户评论</h2>
+              <p class="sub">近 30 天内的 14 条真实反馈，含中性评价</p>
+            </div>
+          </div>
+          <div class="comment-grid">
+            <div class="comment"><div class="comment-head"><span class="avatar">林</span><b>林间小路</b><span class="c-time">11-25 10:12</span></div><p>7-Zip 用了六年，唯一遗憾是没有恢复记录，上次 U 盘坏了一个压缩包直接打不开。</p><span class="c-ref">7-Zip 24.11</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">陈</span><b>陈默的键盘</b><span class="c-time">11-25 09:03</span></div><p>Obsidian 1.9 的冲突对比真心好用，之前两台电脑改同一篇笔记总是整段覆盖，现在能逐段选。</p><span class="c-ref">Obsidian 1.9.4</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">赵</span><b>赵工在位</b><span class="c-time">11-24 22:41</span></div><p>Everything 搜网络盘那个功能我试了，映射盘要手动加索引，速度不如本地，但总比没有强。</p><span class="c-ref">Everything 1.5.0</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">吴</span><b>吴小满</b><span class="c-time">11-24 20:16</span></div><p>火绒 6.0 把启动项管理并进主界面之后反而找不到了，习惯老版本工具箱的位置。</p><span class="c-ref">火绒安全 6.0.4</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">周</span><b>周周写代码</b><span class="c-time">11-24 15:28</span></div><p>VS Code 1.97 在多根工作区搜索确实快了，我们那个四包仓库以前搜一次能去泡杯茶。</p><span class="c-ref">VS Code 1.97</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">孙</span><b>孙老师改作业</b><span class="c-time">11-23 19:50</span></div><p>ShareX 功能是真多，但第一次配置花了四十分钟，建议先看一遍工作流设置再动手。</p><span class="c-ref">ShareX 15.4</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">郑</span><b>郑同学的硬盘</b><span class="c-time">11-23 14:07</span></div><p>Geek Uninstaller 单文件版放 U 盘里，帮同事清电脑很方便，就是偶尔会把共用的运行库目录也列出来，要看清再删。</p><span class="c-ref">Geek Uninstaller 1.5.2</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">何</span><b>何必较真</b><span class="c-time">11-22 21:33</span></div><p>Krita 拿来画分镜够用了，笔刷比想象中丰富，就是大画布加多图层时缩放有点卡。</p><span class="c-ref">Krita 5.2.6</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">黄</span><b>黄河路装机店</b><span class="c-time">11-22 11:19</span></div><p>Dism++ 精简预装应用一直用，提醒一句：组件清理别一次全选，容易把更新功能也删掉。</p><span class="c-ref">Dism++ 10.1.1002</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">徐</span><b>徐工不修电脑</b><span class="c-time">11-21 17:44</span></div><p>希望多收录一些老电脑能跑的条目，4GB 内存现在很多新版本软件都打不开。</p><span class="c-ref">老电脑可用标签</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">马</span><b>马小跳的猫</b><span class="c-time">11-21 09:26</span></div><p>WinRAR 的恢复记录我吃过一次甜头，光盘里十几年的照片靠它救回来大半，这功能值钱。</p><span class="c-ref">压缩解压频道</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">朱</span><b>朱砂笔记</b><span class="c-time">11-20 22:58</span></div><p>本地笔记那部分讲得挺实在，我之前用一款数据库型笔记，换软件时附件全断了链。</p><span class="c-ref">本地笔记频道</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">胡</span><b>胡桃夹子</b><span class="c-time">11-20 16:12</span></div><p>Bulk Crap Uninstaller 清理确实彻底，但也误删过一次别的软件依赖，现在只用 Geek。</p><span class="c-ref">卸载残留清理</span></div>
+            <div class="comment"><div class="comment-head"><span class="avatar">高</span><b>高处不胜寒</b><span class="c-time">11-19 10:05</span></div><p>建议条目里补一句是否需要管理员权限，公司电脑权限受限，很多工具装不上。</p><span class="c-ref">条目建议</span></div>
+          </div>
+        </section>
+
+        <!-- 9 相关资讯 -->
+        <section class="section" id="news">
+          <div class="section-head">
+            <div>
+              <h2>相关资讯</h2>
+              <p class="sub">软件生态与版本动向，11 月 4 日至 24 日</p>
+            </div>
+          </div>
+          <div class="info-list">
+            <article class="info-item">
+              <img src="https://picsum.photos/seed/ruanjianyuan-news-win12/600/400" alt="Windows 12 预览版系统设置界面" width="600" height="400" loading="lazy">
+              <div><div class="i-date">2026-11-24</div><h4><a href="/#news">Windows 12 预览版收紧后台常驻限制，优化类软件集中适配</a></h4><p>新版对开机自启与常驻进程增加权限校验，卸载与启动项管理类工具需要重新申请权限，已有 12 款条目完成适配。</p></div>
+            </article>
+            <article class="info-item">
+              <img src="https://picsum.photos/seed/ruanjianyuan-news-open/600/400" alt="开源社区代码提交记录页面" width="600" height="400" loading="lazy">
+              <div><div class="i-date">2026-11-21</div><h4><a href="/#news">三款国产开源截图工具合并维护，统一 OCR 引擎</a></h4><p>原本各自维护的三个项目宣布共用识别模块，中文竖排文字准确率同步提升，后续将统一发布节奏。</p></div>
+            </article>
+            <article class="info-item">
+              <img src="https://picsum.photos/seed/ruanjianyuan-news-7z/600/400" alt="压缩格式标准文档与测试数据" width="600" height="400" loading="lazy">
+              <div><div class="i-date">2026-11-18</div><h4><a href="/#news">7z 格式加入 Zstandard 分卷支持，兼容性仍在观察</a></h4><p>新版本可解压 Zstandard 分卷包，但旧版 7-Zip 无法打开，跨设备传输时需要确认对端版本。</p></div>
+            </article>
+            <article class="info-item">
+              <img src="https://picsum.photos/seed/ruanjianyuan-news-note/600/400" alt="本地笔记软件导出格式说明" width="600" height="400" loading="lazy">
+              <div><div class="i-date">2026-11-12</div><h4><a href="/#news">本地笔记用户讨论焦点转向导出格式，Markdown 仍是首选</a></h4><p>社区调查显示超过七成用户把“能否导出纯文本”列为换软件的首要条件，双链能力排在第三位。</p></div>
+            </article>
+            <article class="info-item">
+              <img src="https://picsum.photos/seed/ruanjianyuan-news-domestic/600/400" alt="国产办公软件兼容性测试界面" width="600" height="400" loading="lazy">
+              <div><div class="i-date">2026-11-08</div><h4><a href="/#news">国产办公套件兼容 Office 格式准确率提升至 97%</a></h4><p>复杂表格与批注的还原度明显改善，条目页已更新兼容性测试结论，含 40 份样例文档的对比结果。</p></div>
+            </article>
+            <article class="info-item">
+              <img src="https://picsum.photos/seed/ruanjianyuan-news-old/600/400" alt="旧款笔记本电脑运行轻量软件" width="600" height="400" loading="lazy">
+              <div><div class="i-date">2026-11-04</div><h4><a href="/#news">老电脑可用软件清单扩充至 143 条，新增内存占用标注</a></h4><p>面向 4GB 内存与机械硬盘设备，条目统一标注实测内存区间与启动耗时，方便低配用户筛选。</p></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 10 相关推荐 -->
+        <section class="section" id="related">
+          <div class="section-head">
+            <div>
+              <h2>相关推荐方向</h2>
+              <p class="sub">从当前条目延伸出去的具体方向与条目</p>
+            </div>
+          </div>
+          <div class="rec-wrap">
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">命令行压缩工具 CliZip 批量脚本</a></div>
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">重复文件查找与硬链接整理</a></div>
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">Windows 组件存储清理与镜像瘦身</a></div>
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">开源输入法 Rime 配置与词库</a></div>
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">终端工具 Windows Terminal 分屏配置</a></div>
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">接口调试工具 Bruno 离线工作区</a></div>
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">录屏与直播推流 OBS 场景搭建</a></div>
+            <div class="rec-item"><span class="r-k">延伸</span><a href="/#related">开源密码管理器 KeePassXC 同步方案</a></div>
+          </div>
+        </section>
+
+        <!-- 11 补充板块：时间线 -->
+        <section class="section" id="timeline">
+          <div class="section-head">
+            <div>
+              <h2>条目收录时间线</h2>
+              <p class="sub">本月内进入档案库的重点软件</p>
+            </div>
+          </div>
+          <ul class="timeline">
+            <li><time>2026-11-25</time><b>7-Zip 24.11、Everything 1.5.0 完成实测入库</b><p>两款通用工具更新后重新跑完 20 项测试，结论均为通过。</p></li>
+            <li><time>2026-11-22</time><b>Krita 5.2.6 与 ShareX 15.4 加入图形影音频道</b><p>补充压感笔兼容与 OCR 取字的实测样本。</p></li>
+            <li><time>2026-11-18</time><b>Obsidian 1.9.4 收录，本地笔记频道增至 85 条</b><p>新增数据存储格式与导出能力两项标注。</p></li>
+            <li><time>2026-11-12</time><b>Dism++ 10.1.1002 收录，系统映像维护频道建立</b><p>合并原有的 WIM 处理与组件清理两类条目。</p></li>
+            <li><time>2026-11-05</time><b>Geek Uninstaller 1.5.2 与 Bulk Crap Uninstaller 对照收录</b><p>两款卸载工具并列入库，便于按清理深度比较。</p></li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- 右侧辅助栏 -->
+      <aside class="side-col" aria-label="辅助信息">
+
+        <div class="side-card">
+          <h3>本周下载热度榜</h3>
+          <ol class="rank-list">
+            <li><span class="rank-no">01</span><a href="/#picks">7-Zip 24.11</a><span class="rank-meta">9.8k</span></li>
+            <li><span class="rank-no">02</span><a href="/#picks">VS Code 1.97</a><span class="rank-meta">9.2k</span></li>
+            <li><span class="rank-no">03</span><a href="/#picks">Obsidian 1.9.4</a><span class="rank-meta">8.1k</span></li>
+            <li><span class="rank-no">04</span><a href="/#picks">Everything 1.5.0</a><span class="rank-meta">7.6k</span></li>
+            <li><span class="rank-no">05</span><a href="/#picks">火绒安全 6.0.4</a><span class="rank-meta">7.0k</span></li>
+            <li><span class="rank-no">06</span><a href="/#picks">Geek Uninstaller 1.5.2</a><span class="rank-meta">6.3k</span></li>
+            <li><span class="rank-no">07</span><a href="/#picks">Dism++ 10.1.1002</a><span class="rank-meta">5.9k</span></li>
+            <li><span class="rank-no">08</span><a href="/#picks">ShareX 15.4</a><span class="rank-meta">5.4k</span></li>
+          </ol>
+        </div>
+
+        <div class="side-card">
+          <h3>最新条目动态</h3>
+          <ul class="update-stream">
+            <li><time>09:30</time><span>7-Zip 24.11 实测通过</span></li>
+            <li><time>08:15</time><span>Everything 1.5.0 正式版</span></li>
+            <li><time>昨天</time><span>火绒 6.0.4 转待复核</span></li>
+            <li><time>11-24</time><span>VS Code 1.97 入库</span></li>
+            <li><time>11-23</time><span>卸载规则库更新</span></li>
+            <li><time>11-22</time><span>Krita 5.2.6 修正</span></li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h3>高频搜索词</h3>
+          <div class="tag-cloud">
+            <a href="/#category">卸载残留</a>
+            <a href="/#category">绿色免安装</a>
+            <a href="/#category">老电脑可用</a>
+            <a href="/#category">压缩率对比</a>
+            <a href="/#category">双链笔记</a>
+            <a href="/#category">弹窗拦截</a>
+            <a href="/#category">国产替代</a>
+            <a href="/#category">滚动截图</a>
+            <a href="/#category">组件清理</a>
+            <a href="/#category">启动项管理</a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>数据说明</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--ink-3);line-height:1.7">
+            条目版本号、内存占用与实测结论于 2026 年 11 月 25 日核对，测试环境为 Windows 11 23H2（16GB 内存）与一台 4GB 内存旧机。热度数据为站内 7 日统计，不代表下载量。
+          </p>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="11" fill="#0f6fd1"/>
+            <path d="M13 12.5h9a4.5 4.5 0 0 1 0 9h-2.2l5.2 6h-4.4l-5-6h-2.6z" fill="#fff" opacity=".95"/>
+            <circle cx="27.5" cy="13" r="2.6" fill="#8fd0ff"/>
+            <rect x="12" y="30" width="16" height="2.4" rx="1.2" fill="#8fd0ff" opacity=".85"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">软件缘</span>
+            <span class="brand-sub">SoftLink</span>
+          </span>
+        </div>
+        <p class="footer-desc">独立软件档案库，记录版本、实测结论与适用人群。所有条目按用途归档，帮助你在下载之前完成判断。</p>
+      </div>
+      <div class="footer-col">
+        <h4>热门垂类</h4>
+        <a href="/#category">压缩解压</a>
+        <a href="/#category">卸载残留清理</a>
+        <a href="/#category">文件搜索</a>
+        <a href="/#category">截图录屏</a>
+        <a href="/#category">本地笔记</a>
+      </div>
+      <div class="footer-col">
+        <h4>内容栏目</h4>
+        <a href="/#overview">领域概览</a>
+        <a href="/#picks">本周精选</a>
+        <a href="/#latest">版本动态</a>
+        <a href="/#deep">深度解析</a>
+        <a href="/#guide">选型路径</a>
+      </div>
+      <div class="footer-col">
+        <h4>参与与说明</h4>
+        <a href="/#comments">用户评论</a>
+        <a href="/#faq">常见问题</a>
+        <a href="/#news">相关资讯</a>
+        <a href="/#timeline">收录时间线</a>
+        <a href="/#related">推荐方向</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 软件缘 SoftLink · 独立运营，非任何软件官方站点</span>
+      <span>条目信息以实测为准，版本与热度数据截至 2026-11-25</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input = document.getElementById('siteSearch');
+  var btn = document.getElementById('searchBtn');
+  var grid = document.getElementById('pickGrid');
+  var noResult = document.getElementById('noResult');
+  if(!input || !grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+  function runSearch(){
+    var q = (input.value || '').trim().toLowerCase();
+    if(!q){
+      cards.forEach(function(c){ c.style.display = ''; });
+      noResult.style.display = 'none';
+      return;
+    }
+    var hit = 0;
+    cards.forEach(function(c){
+      var text = c.textContent.toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      c.style.display = match ? '' : 'none';
+      if(match) hit++;
+    });
+    noResult.style.display = hit === 0 ? 'block' : 'none';
+  }
+
+  btn.addEventListener('click', runSearch);
+  input.addEventListener('input', runSearch);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+  });
+})();
+</script>
+</body>
+                                                        </html>
